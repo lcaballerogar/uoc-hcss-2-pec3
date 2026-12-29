@@ -1,20 +1,53 @@
 /**
- * Use this file to import partials.
- * Do not include SCSS code in this file.
+ * MAIN
+ *
+ * Use this file to import partials only. Do not include SCSS code here.
+ * Partials are imported in the order of the cascade layers of Tailwind CSS
+ * v4 (theme, base, components, utilities), from generic to specific.
+ *
+ * CONTENTS
+ *
+ * DEPENDENCIES
+ * Dependencies.........Tailwind CSS (must stay first).
+ *
+ * THEME
+ * Variables............Design tokens in @theme.
+ *
+ * BASE
+ * (none yet)
+ *
+ * COMPONENTS
+ * (none yet)
  */
 
-/**
- * Import dependencies
- */
+
+
+
+/*------------------------------------*\
+  #DEPENDENCIES
+\*------------------------------------*/
+
 @use "dependencies";
 
-/**
- * Import layouts
- * It's a best practice to use a different partial for each page
- */
 
-@use "layouts/home";
 
-/**
- * Do NOT include anything else in this file!
- */
+
+/*------------------------------------*\
+  #THEME
+\*------------------------------------*/
+
+@use "variables";
+
+
+
+
+/*------------------------------------*\
+  #BASE
+\*------------------------------------*/
+
+
+
+
+/*------------------------------------*\
+  #COMPONENTS
+\*------------------------------------*/

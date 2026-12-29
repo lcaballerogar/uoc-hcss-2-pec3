@@ -1,8 +1,10 @@
+/*------------------------------------*\
+  #DEPENDENCIES
+\*------------------------------------*/
+
 /**
- * Import any npm dependencies in this file
- * see commented examples below
+ * Tailwind CSS v4. The `.css` extension makes Sass leave the import as is,
+ * so that `@tailwindcss/postcss` resolves it afterwards [1].
  */
 
-// @import "some-node-module";
-// @import "@some-company/some-node-module";
-@import "tailwindcss/index.css";
+@import "tailwindcss/index.css"; /* [1] */
