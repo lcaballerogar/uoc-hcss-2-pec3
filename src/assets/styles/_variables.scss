@@ -4,7 +4,71 @@
 
 /**
  * Design tokens. Each variable in `@theme` generates its utility classes.
+ *
+ * Primitives only: following utility-first, the role of a value (accent,
+ * call to action, muted text) is set where it is used, in the HTML or in
+ * an extracted component, not in the theme. Only the tokens of the pages
+ * built so far (Speakers) are included.
+ *
+ * Colors are written in OKLCH, with their original hex value and, where
+ * it matters, their contrast ratio in a comment.
+ *
+ * 1. Remove Tailwind's defaults in a namespace, so that only the tokens
+ *    of the design system generate classes.
+ * 2. Font sizes keep the names and values of the PEC 2 scale, so they no
+ *    longer match Tailwind's (here `text-xs` is 14px, not 12px). Tailwind's
+ *    sizes also set their own line height; these do not, so all text
+ *    inherits the line height of the body, as in the PEC 2 design.
+ * 3. No spacing tokens: Tailwind's default scale (`--spacing: 0.25rem`,
+ *    n × 4px) is the same as the PEC 2 scale, so `p-3` is 12px.
  */
 
 @theme {
+
+  /* Color */
+
+  #{"--color-*"}: initial; /* [1] */
+
+  --color-neutral-0: oklch(100% 0 0);           /* #fff */
+  --color-neutral-100: oklch(94% 0 0);          /* #ebebeb; speaker cards */
+  --color-neutral-600: oklch(55.6% 0 0);        /* #737373; on white only: 4.74:1 */
+  --color-neutral-700: oklch(44.2% 0 0);        /* #535353; on neutral-100: 6.45:1 */
+  --color-neutral-950: oklch(18.2% 0 0);        /* #121212 */
+
+  --color-yellow-500: oklch(92.5% 0.194 102.9); /* #ffea00; with neutral-950: 15.18:1 */
+  --color-blue-400: oklch(65.3% 0.188 255.1);   /* #2e8fff; with neutral-950: 5.79:1 */
+  --color-blue-800: oklch(34.6% 0.119 256.2);   /* #003775; on white: 11.65:1 */
+  --color-brown-800: oklch(49.4% 0.101 83.1);   /* #7d5b01; with neutral-0: 6.23:1 */
+  --color-pink-500: oklch(70.2% 0.322 328.4);   /* #f0f; with neutral-950: 5.97:1 */
+
+
+  /* Typography */
+
+  --font-sans: "Switzer", system-ui, sans-serif;
+
+  #{"--text-*"}: initial; /* [1] [2] */
+  --text-xs: 0.875rem; /* 14px */
+  --text-m: 1.125rem;  /* 18px */
+  --text-l: 1.25rem;   /* 20px */
+  --text-xl: 1.5rem;   /* 24px */
+  --text-2xl: 2rem;    /* 32px */
+  --text-4xl: 3rem;    /* 48px */
+
+  #{"--font-weight-*"}: initial; /* [1] */
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+
+  #{"--leading-*"}: initial; /* [1] */
+  --leading-tight: 1.2;
+
+
+  /* Layout */
+
+  #{"--breakpoint-*"}: initial; /* [1] */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 62rem; /* 992px */
+
+  --container-page: 90rem; /* 1440px, the width of the design: max-w-page */
+
+  /* Spacing: Tailwind's default scale [3] */
 }
