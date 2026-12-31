@@ -14,7 +14,10 @@
  * Variables............Design tokens in @theme.
  *
  * BASE
- * (none yet)
+ * Font-face............Self-hosted Switzer variable font.
+ * Page.................Default typography and colors for body.
+ * Links................Link underline style and visible keyboard focus.
+ * Text.................Inline text elements: strong, b.
  *
  * COMPONENTS
  * (none yet)
@@ -44,6 +47,11 @@
 /*------------------------------------*\
   #BASE
 \*------------------------------------*/
+
+@use "base/font-face";
+@use "base/page";
+@use "base/links";
+@use "base/text";
 
 
 

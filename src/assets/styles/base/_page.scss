@@ -1,0 +1,24 @@
+/*------------------------------------*\
+  #PAGE
+\*------------------------------------*/
+
+/**
+ * Default typography and colors for the whole document. Values come
+ * from the theme variables, so they stay in sync with the utilities.
+ *
+ * Preflight already applies `--font-sans` (Switzer) and keeps the
+ * browser's default font size, so neither is set here.
+ *
+ * 1. All text inherits this line height: the font sizes of the theme
+ *    set none of their own (see _variables.scss).
+ * 2. Never fake bold or italic styles that the font files do not include.
+ */
+
+@layer base {
+  body {
+    font-synthesis: none; /* [2] */
+    line-height: var(--leading-tight); /* [1] */
+    color: var(--color-neutral-950);
+    background-color: var(--color-neutral-0);
+  }
+}

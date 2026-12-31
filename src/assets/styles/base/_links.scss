@@ -1,0 +1,26 @@
+/*------------------------------------*\
+  #LINKS
+\*------------------------------------*/
+
+/**
+ * Links and visible keyboard focus.
+ *
+ * 1. Preflight removes the underline and inherits the color of the
+ *    context. Each link adds `underline` in the HTML where the design
+ *    shows it; these values only set how that underline looks.
+ * 2. Dark blue outline (blue-800): at least 3:1 on white, the greys and
+ *    every light brand color (WCAG 2.2, 1.4.11). On dark backgrounds,
+ *    the component sets its own color with `focus-visible:outline-*`.
+ */
+
+@layer base {
+  a {
+    text-decoration-thickness: 1px; /* [1] */
+    text-underline-offset: 0.15em; /* [1] */
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-800); /* [2] */
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,18 @@
+/*------------------------------------*\
+  #TEXT
+\*------------------------------------*/
+
+/**
+ * Inline text elements.
+ *
+ * 1. Preflight sets `bolder`, which turns the normal weight (400) into
+ *    700. A lighter weight keeps the emphasis without looking as heavy;
+ *    Switzer is a variable font, so any weight is available.
+ */
+
+@layer base {
+  strong,
+  b {
+    font-weight: var(--font-weight-semibold); /* [1] */
+  }
+}
