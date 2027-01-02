@@ -1,0 +1,30 @@
+<a class="sr-only focus:not-sr-only" href="#main-content">Skip to main content</a>
+
+<header class="sticky top-0 z-10 bg-neutral-0 has-[[inert]]:invisible has-[[inert]]:bg-transparent has-[[inert]]:opacity-0 motion-safe:transition-[background-color,opacity,visibility] motion-safe:duration-200 lg:has-[[inert]]:visible lg:has-[[inert]]:opacity-100">
+  <nav class="grid grid-cols-2 lg:flex lg:items-center" aria-label="Main">
+    <a class="hidden lg:block" href="./index.html">
+      <img class="block h-10 w-auto" src="./assets/images/annotation-bold.svg" width="301" height="45" alt="Annotation" />
+    </a>
+
+    <button class="c-control justify-between bg-neutral-0 lg:hidden" type="button" aria-controls="main-nav" aria-expanded="false">
+      Menu
+      <svg class="size-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"></path>
+      </svg>
+    </button>
+
+    <div class="col-span-full row-start-2 hidden motion-safe:transition-[opacity,visibility] motion-safe:duration-200 inert:invisible inert:opacity-0 lg:flex lg:grow lg:justify-end js-header-menu" id="main-nav">
+      <ul class="flex flex-col lg:flex-row">
+        <li class="lg:hidden"><a class="c-control px-3" href="./index.html" aria-current="{{ page === 'index' ? 'page' : 'false' }}">Home</a></li>
+        <li><a class="c-control px-3 bg-yellow-500 lg:px-6 lg:bg-transparent lg:hover:bg-yellow-500 lg:aria-[current=page]:bg-yellow-500" href="./speakers.html" aria-current="{{ page === 'speakers' ? 'page' : 'false' }}">Speakers</a></li>
+        <li><a class="c-control px-3 bg-blue-400 lg:px-6 lg:bg-transparent lg:hover:bg-blue-400" href="https://uoc-hcss-2-pec2.netlify.app/programme.html" target="_blank" rel="noopener">
+            Programme
+            <span class="sr-only">(PEC 2 version, opens in a new tab)</span></a>
+        </li>
+        <li><a class="c-control px-3 bg-brown-800 text-neutral-0 lg:px-6 lg:bg-transparent lg:text-neutral-950 lg:hover:bg-brown-800 lg:hover:text-neutral-0 lg:aria-[current=page]:bg-brown-800 lg:aria-[current=page]:text-neutral-0" href="./article.html" aria-current="{{ page === 'article' ? 'page' : 'false' }}">Blog</a></li>
+      </ul>
+    </div>
+
+    <a class="c-control row-start-1 col-start-2 justify-center px-3 bg-pink-500 inert:invisible inert:opacity-0 lg:px-6 js-header-menu" href="#">Register for the event</a>
+  </nav>
+</header>

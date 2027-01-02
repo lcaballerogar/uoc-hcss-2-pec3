@@ -20,7 +20,8 @@
  * Text.................Inline text elements: strong, b.
  *
  * COMPONENTS
- * (none yet)
+ * Control..............Shared box for buttons and links (@apply).
+ * Footer...............Footer links (@apply).
  */
 
 
@@ -59,3 +60,6 @@
 /*------------------------------------*\
   #COMPONENTS
 \*------------------------------------*/
+
+@use "components/control";
+@use "components/footer";

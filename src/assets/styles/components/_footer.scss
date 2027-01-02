@@ -1,0 +1,19 @@
+/*------------------------------------*\
+  #FOOTER
+\*------------------------------------*/
+
+/**
+ * Links of the footer information column. Extracted with @apply because
+ * the same utilities repeat on all eight links.
+ *
+ * 1. 24px minimum target size for links in lists (WCAG 2.2, 2.5.8).
+ * 2. Preflight removes the underline; it only appears on hover.
+ * 3. Neutral 950 is too dark for the default focus outline (1.61:1), so
+ *    the links on this column use blue-400 (5.79:1).
+ */
+
+@layer components {
+  .c-footer__link {
+    @apply inline-flex items-center min-h-6 hover:underline focus-visible:outline-blue-400; /* [1] [2] [3] */
+  }
+}

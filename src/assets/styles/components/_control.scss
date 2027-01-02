@@ -1,0 +1,19 @@
+/*------------------------------------*\
+  #CONTROL
+\*------------------------------------*/
+
+/**
+ * Shared box for the header controls: the menu button, the navigation
+ * links and the call to action (and, later, the newsletter button).
+ * Extracted with @apply because the same seven utilities repeat on every
+ * control, and they must stay identical.
+ *
+ * 1. 40px minimum height, not a fixed height, so the box can grow if the
+ *    text wraps or is zoomed instead of clipping it.
+ */
+
+@layer components {
+  .c-control {
+    @apply flex items-center gap-2 min-h-10 px-6 py-2 leading-tight; /* [1] */
+  }
+}
