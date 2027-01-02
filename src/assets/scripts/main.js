@@ -23,3 +23,84 @@ if (footer && headerMenu.length > 0) {
 
   observer.observe(footer);
 }
+
+
+
+
+
+/**
+ * Newsletter form: validation and submission to Netlify Forms without
+ * leaving the page.
+ *
+ * The form has novalidate, so the browser does not show its own messages;
+ * the checks are still the HTML ones (required, type="email"), read with
+ * checkValidity(). Each field shows its error only after a submit attempt,
+ * and updates as soon as it is corrected.
+ *
+ * The state lives in aria-invalid only: screen readers announce it, and
+ * the Tailwind variants in newsletter.html (aria-[invalid=true]: and
+ * group-has-[[aria-invalid=true]]:) show the red underline and the error
+ * message from the same attribute.
+ */
+const newsletter = document.querySelector('.js-newsletter');
+
+if (newsletter) {
+  const fields = newsletter.querySelectorAll('[data-error]');
+  const status = newsletter.querySelector('.js-newsletter-status');
+
+  // Marks a field as valid or invalid. The error message is linked with
+  // aria-describedby only while it is visible, so screen readers do not
+  // announce it on a correct field.
+  const check = (field) => {
+    const valid = field.checkValidity();
+
+    field.setAttribute('aria-invalid', String(!valid));
+
+    if (valid) {
+      field.removeAttribute('aria-describedby');
+    } else {
+      field.setAttribute('aria-describedby', field.dataset.error);
+    }
+
+    return valid;
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') {
+        check(field);
+      }
+    });
+  });
+
+  newsletter.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const results = [...fields].map(check);
+
+    if (results.includes(false)) {
+      newsletter.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+
+    status.textContent = 'Sending…';
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(newsletter)).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(response.statusText);
+      }
+
+      newsletter.reset();
+      fields.forEach((field) => field.removeAttribute('aria-invalid'));
+      status.textContent = 'Thanks, you are subscribed. Look out for our first email.';
+    } catch {
+      status.textContent = 'Your subscription could not be sent. Please try again.';
+    }
+  });
+}

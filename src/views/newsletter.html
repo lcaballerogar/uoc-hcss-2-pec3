@@ -1,0 +1,37 @@
+<form class="mt-6 js-newsletter" name="newsletter" data-netlify="true" data-netlify-honeypot="bot-field" method="post" novalidate>
+  <input name="form-name" type="hidden" value="newsletter" />
+  <p hidden>
+    <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="group mb-6">
+    <label class="inline-block mb-2 px-3 text-neutral-600" for="newsletter-email">Email*</label>
+    <input class="block w-full min-h-10 px-3 py-1.5 border-b-[1.5px] border-neutral-950 bg-neutral-0 aria-[invalid=true]:border-red-600" id="newsletter-email" name="email" data-error="newsletter-email-error" type="email" autocomplete="email" required />
+    <p class="hidden mt-1 px-3 text-xs text-red-600 group-has-[[aria-invalid=true]]:block" id="newsletter-email-error">Enter a valid email address, such as name@example.com.</p>
+  </div>
+
+  <div class="group mb-6">
+    <label class="inline-block mb-2 px-3 text-neutral-600" for="newsletter-name">Full name*</label>
+    <input class="block w-full min-h-10 px-3 py-1.5 border-b-[1.5px] border-neutral-950 bg-neutral-0 aria-[invalid=true]:border-red-600" id="newsletter-name" name="name" data-error="newsletter-name-error" type="text" autocomplete="name" required />
+    <p class="hidden mt-1 px-3 text-xs text-red-600 group-has-[[aria-invalid=true]]:block" id="newsletter-name-error">Enter your full name.</p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="group ml-3">
+      <div class="flex items-center gap-2">
+        <div class="relative flex">
+          <input class="peer size-4 appearance-none rounded-xs border border-neutral-950 checked:bg-neutral-950" id="newsletter-terms" name="terms" data-error="newsletter-terms-error" type="checkbox" required />
+          <svg class="pointer-events-none absolute inset-0 hidden size-4 p-0.5 text-neutral-0 peer-checked:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path>
+          </svg>
+        </div>
+        <label for="newsletter-terms">I agree to terms and conditions*</label>
+      </div>
+      <p class="hidden mt-1 text-xs text-red-600 group-has-[[aria-invalid=true]]:block" id="newsletter-terms-error">Accept the terms and conditions to subscribe.</p>
+    </div>
+
+    <button class="c-control ml-auto bg-neutral-950 text-neutral-0" type="submit">Subscribe</button>
+  </div>
+
+  <p class="px-3 not-empty:mt-4 js-newsletter-status" role="status"></p>
+</form>
